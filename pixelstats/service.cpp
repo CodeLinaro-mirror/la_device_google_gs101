@@ -47,6 +47,8 @@ const struct SysfsCollector::SysfsPaths sysfs_paths = {
         .SpeakerHeartBeatPath = "/sys/devices/platform/audiometrics/speaker_heartbeat",
         .ResumeLatencyMetricsPath = "/sys/kernel/metrics/resume_latency/resume_latency_metrics",
         .LongIRQMetricsPath = "/sys/kernel/metrics/irq/long_irq_metrics",
+        .StormIRQMetricsPath = "/sys/kernel/metrics/irq/storm_irq_metrics",
+        .IRQStatsResetPath = "/sys/kernel/metrics/irq/stats_reset",
         .UFSErrStatsPath = {
             UFS_ERR_PATH(pa_err_count),
             UFS_ERR_PATH(dl_err_count),
@@ -67,11 +69,26 @@ const struct SysfsCollector::SysfsPaths sysfs_paths = {
                 "/sys/kernel/metrics/thermal/tr_by_group/spmic/stats_reset"
             }
         },
+        .GMSRPath = {
+            "/sys/class/power_supply/maxfg/gmsr",
+            "/sys/class/power_supply/maxfg_base/gmsr",
+        },
+        .FGModelLoadingPath = {
+            "/sys/class/power_supply/maxfg/m5_model_state"
+        },
+	.FGLogBufferPath = {
+            "/dev/logbuffer_maxfg_monitor",
+            "/dev/logbuffer_max77779fg_monitor",
+            "/dev/logbuffer_maxfg_base_monitor",
+            "/dev/logbuffer_maxfg_secondary_monitor"
+        }
 };
 
 const struct UeventListener::UeventPaths ueventPaths = {
         .AudioUevent = "/devices/virtual/amcs/amcs",
-        .TypeCPartnerUevent = "PRODUCT_TYPE="};
+        .TypeCPartnerUevent = "PRODUCT_TYPE=",
+        .FwUpdatePath = ""
+};
 
 int main() {
     LOG(INFO) << "starting PixelStats";
